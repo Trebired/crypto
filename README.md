@@ -35,7 +35,7 @@ const outcome = await encryptFile({
 
 ### Key Ring
 
-`CRYPTO_KEYS` holds every key the installation can decrypt with, as `<id>:<base64url key>` entries separated by commas. The first entry is the active key; new values always use it. `@trebired/crypto` claims `CRYPTO_KEYS` through `@trebired/env`, so the application never reads it.
+`CRYPTO_KEYS` holds every key the installation can decrypt with, as `<id>:<base64url key>` entries separated by commas. The first entry is the active key; new values always use it. `@trebired/crypto` claims `CRYPTO_KEYS` through `@trebired/env`, so the application never reads it. The ring lives in the external env file when the application configures one, and in the internal env file otherwise.
 
 Each purpose gets its own subkey through HKDF, so a sealed mail password and a sealed session secret never share a key.
 

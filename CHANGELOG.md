@@ -4,6 +4,10 @@ All notable changes to `@trebired/crypto` will be documented here.
 
 This project follows semantic versioning once published.
 
+## 0.2.3
+
+- The key ring lives in the internal env file when the application configures no external one. It was always written to the external env file, which fails in an application that has only `{cwd}/.env`.
+
 ## 0.2.2
 
 - Changed `asCipher(context).decrypt` to return an empty string for a value that does not open (damaged, another context, or a key not in the ring), matching the string-cipher contract of `@trebired/auth`. `open` still throws.

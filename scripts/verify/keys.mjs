@@ -32,17 +32,25 @@ function runInProject(body) {
   return outcome.stdout.trim().split("\n").pop();
 }
 
-function writeProject() {
+function writeProject(kind = "external") {
   fs.rmSync(workDir, { force: true, recursive: true });
   fs.mkdirSync(path.join(workDir, ".trebired", "env"), { recursive: true });
   fs.writeFileSync(path.join(workDir, ".trebired", "env", "config.ts"), [
       "export default {",
       "  forVersion: \"0.2.6\",",
-      "  envFileKinds: [\"internal\", \"external\"],",
-      "  files: { external: { defaultPath: \"{cwd}/keys.env\" } },",
+      kind === "external" ? "  envFileKinds: [\"internal\", \"external\"]," : "  envFileKinds: [\"internal\"],",
+      kind === "external" ? "  files: { external: { defaultPath: \"{cwd}/keys.env\" } }," : "  files: { internal: { path: \"{cwd}/keys.env\" } },",
       "};",
     ].join("\n"));
   fs.writeFileSync(envFile, "OTHER=kept\n");
+}
+
+function verifyInternalOnlyProject() {
+  writeProject("internal");
+  const created = JSON.parse(runInProject("console.log(JSON.stringify(crypto.ensureKeyRing()));"));
+  check(created.created === true && ringIds()[0] === created.activeId, "an app with only an internal env file gets its ring there");
+  const rotated = runInProject("console.log(crypto.rotateKey());");
+  check(ringIds().join() === [rotated, created.activeId].join(), "rotation writes to the internal env file");
 }
 
 function verifyEnvFileRing() {
@@ -65,5 +73,6 @@ function verifyEnvFileRing() {
 }
 
 verifyEnvFileRing();
+verifyInternalOnlyProject();
 fs.rmSync(workDir, { force: true, recursive: true });
 log.info("verify-keys", "Env file key ring verification succeeded.");

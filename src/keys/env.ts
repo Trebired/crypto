@@ -1,4 +1,4 @@
-import { claimConfiguredEnvKeys } from "@trebired/env";
+import { claimConfiguredEnvKeys, readResolvedEnvPackageConfigSync } from "@trebired/env";
 import { toTrimmedString } from "@trebired/utils";
 import { CryptoError } from "#8de5p229lbdk";
 import { cryptoLog } from "#iex3ezilyz4u";
@@ -10,9 +10,18 @@ const KEYS_ENV = "CRYPTO_KEYS";
 let cachedRing: KeyRing | null = null;
 let explicitSpec: string | null = null;
 
+function keyFileKind(): "external" | "internal" {
+  const kinds = readResolvedEnvPackageConfigSync().envFileKinds;
+  return Array.isArray(kinds) && !kinds.includes("external") && kinds.includes("internal") ? "internal" : "external";
+}
+
+function claimKeys() {
+  return claimConfiguredEnvKeys(PACKAGE_NAME, [KEYS_ENV], keyFileKind());
+}
+
 function readSpec(): string {
   if (explicitSpec !== null) return explicitSpec;
-  return toTrimmedString(claimConfiguredEnvKeys(PACKAGE_NAME, [KEYS_ENV]).string(KEYS_ENV));
+  return toTrimmedString(claimKeys().string(KEYS_ENV));
 }
 
 function loadKeyRing(): KeyRing {
@@ -32,7 +41,7 @@ function hasKeyRing(): boolean {
 function saveKeyRing(ring: KeyRing): KeyRing {
   const spec = formatKeyRing(ring);
   if (explicitSpec !== null) explicitSpec = spec;
-  else claimConfiguredEnvKeys(PACKAGE_NAME, [KEYS_ENV]).write(KEYS_ENV, spec);
+  else claimKeys().write(KEYS_ENV, spec);
   cachedRing = ring;
   return ring;
 }
