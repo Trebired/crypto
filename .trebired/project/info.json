@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "category": "package",
+  "subcategory": "core",
+  "status": "active",
+  "npm": "@trebired/crypto",
+  "description": {
+    "en": "Encryption standard: key ring, sealed values for stored secrets, and the .tb.enc file format.",
+    "cs": "Šifrovací standard: sada klíčů, zapečetěné hodnoty pro uložená tajemství a formát souborů .tb.enc."
+  }
+}

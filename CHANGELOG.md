@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes to `@trebired/crypto` will be documented here.
+
+This project follows semantic versioning once published.
+
+## 0.1.0
+
+- Added the key ring: `CRYPTO_KEYS` claimed through `@trebired/env`, random key ids, per-purpose HKDF subkeys, and `ensureKeyRing`, `rotateKey`, `retireKey`, `exportKeyRing`, and `importKeyRing`.
+- Added sealed values (`tbs1`): `createSealer` with `seal`, `open`, `isCurrent`, `reseal`, and `asCipher`, bound to a purpose and a record context.
+- Added the `.tb.enc` file format: public header, password (Argon2id) and key-ring slots, and authenticated 64 KiB chunks, with `encryptFile`, `decryptFile`, `inspectFile`, and streaming `createEncryptStream`/`createDecryptStream`.
+- Added `SPEC.md` with the byte formats and test vectors.
+- Added the `trebired-crypto` CLI with `inspect`, `decrypt`, `encrypt`, and `keygen`.
+- Added English and Czech messages for every error code.
+- Added logging of key ring changes through `@trebired/logger-adapter`.

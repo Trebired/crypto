@@ -1,0 +1,84 @@
+{
+  "author": "Miroslav Machynka (Trebired)",
+  "config": {
+    "organization": {
+      "displayName": "Trebired",
+      "name": "trebired",
+      "website": "https://trebired.com"
+    }
+  },
+  "name": "@trebired/crypto",
+  "version": "0.1.0",
+  "description": "Encryption standard for Trebired apps: a key ring in the env file, sealed values for stored secrets, and the .tb.enc encrypted file format.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "packageManager": "bun@1.4.2",
+  "engines": {
+    "bun": ">=1.4.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "trebired-crypto": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    ".trebired/logger/config.ts",
+    "dist",
+    "SPEC.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "bun run prepare:generated && rm -rf dist && tsc -p tsconfig.build.json && bun ./scripts/prepare-dist.mjs prepare-dist",
+    "postpack": "bun ./scripts/prepare-dist.mjs postpack",
+    "prepack": "bun run build && bun ./scripts/prepare-dist.mjs prepack",
+    "prepublishOnly": "bun run typecheck && bun run build && bun run verify:sealed && bun run verify:files && bun run verify:cli && bun run verify:vectors && bun run verify:pack",
+    "prepare:generated": "bun ./scripts/build/generated/tsconfig.mjs",
+    "typecheck": "bun run prepare:generated && tsc --noEmit",
+    "verify:cli": "bun ./scripts/verify/cli.mjs",
+    "verify:files": "bun ./scripts/verify/files.mjs",
+    "verify:pack": "bun ./scripts/verify/pack.mjs",
+    "verify:sealed": "bun ./scripts/verify/sealed.mjs",
+    "verify:vectors": "bun ./scripts/verify/vectors.mjs"
+  },
+  "dependencies": {
+    "@package/logger-adapter": "npm:@trebired/logger-adapter@^0.8.2",
+    "@trebired/env": "^0.2.5",
+    "@trebired/result": "^1.4.1",
+    "@trebired/utils": "^0.9.7"
+  },
+  "devDependencies": {
+    "@trebired/code-discipline": "^8.0.3",
+    "@trebired/configs": "^0.6.0",
+    "@types/bun": "^1.3.14",
+    "@types/node": "^24.13.3",
+    "typescript": "^6.0.3"
+  },
+  "keywords": [
+    "crypto",
+    "encryption",
+    "aes-gcm",
+    "argon2",
+    "secrets",
+    "trebired"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Trebired/crypto"
+  },
+  "homepage": "https://github.com/Trebired/crypto#readme",
+  "bugs": {
+    "url": "https://github.com/Trebired/crypto/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
