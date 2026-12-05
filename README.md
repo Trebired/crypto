@@ -43,6 +43,10 @@ Each purpose gets its own subkey through HKDF, so a sealed mail password and a s
 
 A sealed value is one string, `tbs1.<keyId>.<payload>`, that fits a text column or a JSON field. It carries its key id, so a separate key id column is not needed. The context passed to `seal` and `open` names the record the value belongs to; a value copied to another record does not open.
 
+### Signatures
+
+`createSigner(purpose)` signs short payloads such as tokens one installation hands to its own services. `sign` uses the active key; `verify` accepts any key in the ring. A signature proves the installation made the payload; it does not hide it.
+
 ### Encrypted Files
 
 A `.tb.enc` file has a public header (kind, creation time, caller `meta`, and key slots) followed by authenticated chunks. A file opens with a password, with the installation's key ring, or with either when both slots are present. Every chunk is checked before its plaintext is written, so a damaged or truncated file never produces partial output.
@@ -108,6 +112,10 @@ Files are streamed chunk by chunk. Memory use does not grow with file size: a 2 
 ### Sealed Values
 
 `createSealer(purpose)` returns `{ seal, open, isCurrent, reseal, asCipher, purpose }`. `asCipher(context)` returns `{ encrypt, decrypt }` for packages that take a string cipher. `isSealed(value)` tells a sealed value from any other string.
+
+### Signatures
+
+`createSigner(purpose)` returns `{ sign, verify, purpose }`.
 
 ### Encrypted Files
 

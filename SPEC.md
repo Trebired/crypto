@@ -59,6 +59,10 @@ tbs1.<keyId>.<base64url(iv ‖ ciphertext ‖ tag)>
 tbs1.testkey1.AgICAgICAgICAgICarK2W9n6wLIB3JR3bDeDWjdGOAk64w
 ```
 
+## Signatures
+
+A signature is `base64url(HMAC-SHA256(subkey(master, "sign:" + purpose), payload))`, 32 bytes before encoding. Signers use the active key. Verifiers accept a signature that matches any key in the ring. The `sign:` prefix keeps signing subkeys apart from sealing subkeys, because a purpose never contains `:`.
+
 ## Encrypted Files
 
 File extension `.tb.enc`, media type `application/vnd.trebired.encrypted`.

@@ -25,3 +25,5 @@ export { CRYPTO_MESSAGES } from "./messages.js";
 export type { CryptoMessages } from "./messages.js";
 export { createSealer, isSealed } from "./sealed/sealer.js";
 export type { Sealer, SecretCipher } from "./sealed/sealer.js";
+export { createSigner } from "./signed/signer.js";
+export type { Signer } from "./signed/signer.js";

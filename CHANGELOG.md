@@ -4,6 +4,10 @@ All notable changes to `@trebired/crypto` will be documented here.
 
 This project follows semantic versioning once published.
 
+## 0.2.0
+
+- Added `createSigner(purpose)`: `sign(payload)` returns an HMAC-SHA256 signature made with the active key, and `verify(payload, signature)` accepts a signature from any key in the ring, so rotation does not break signatures already handed out.
+
 ## 0.1.0
 
 - Added the key ring: `CRYPTO_KEYS` claimed through `@trebired/env`, random key ids, per-purpose HKDF subkeys, and `ensureKeyRing`, `rotateKey`, `retireKey`, `exportKeyRing`, and `importKeyRing`.

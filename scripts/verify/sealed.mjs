@@ -1,6 +1,7 @@
 import { resolveLogger } from "@package/logger-adapter";
 import {
   createSealer,
+  createSigner,
   exportKeyRing,
   generateKeyEntry,
   importKeyRing,
@@ -79,9 +80,23 @@ function verifyCipherAdapter() {
   check(cipher.encrypt("") === "" && cipher.decrypt("plain") === "", "the cipher adapter passes empty values");
 }
 
+function verifySigner() {
+  useKeyRing(generateKeyEntry());
+  const signer = createSigner("interconnect");
+  const signature = signer.sign("payload");
+  check(signer.verify("payload", signature), "a signature verifies");
+  check(!signer.verify("payload2", signature), "another payload fails");
+  check(!createSigner("other").verify("payload", signature), "another purpose fails");
+  check(!signer.verify("payload", "short"), "a malformed signature fails");
+  rotateKey();
+  check(signer.verify("payload", signature), "an old signature verifies after rotation");
+  check(signer.sign("payload") !== signature, "new signatures use the new key");
+}
+
 verifyRoundTrip();
 verifyRotation();
 verifyImport();
 verifyCipherAdapter();
+verifySigner();
 
 log.info("verify-sealed", "Sealed value verification succeeded.");
