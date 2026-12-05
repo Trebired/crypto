@@ -8,7 +8,7 @@
     }
   },
   "name": "@trebired/crypto",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Encryption standard for Trebired apps: a key ring in the env file, sealed values for stored secrets, and the .tb.enc encrypted file format.",
   "type": "module",
   "private": false,
@@ -40,18 +40,19 @@
     "build": "bun run prepare:generated && rm -rf dist && tsc -p tsconfig.build.json && bun ./scripts/prepare-dist.mjs prepare-dist",
     "postpack": "bun ./scripts/prepare-dist.mjs postpack",
     "prepack": "bun run build && bun ./scripts/prepare-dist.mjs prepack",
-    "prepublishOnly": "bun run typecheck && bun run build && bun run verify:sealed && bun run verify:files && bun run verify:cli && bun run verify:vectors && bun run verify:pack",
+    "prepublishOnly": "bun run typecheck && bun run build && bun run verify:sealed && bun run verify:keys && bun run verify:files && bun run verify:cli && bun run verify:vectors && bun run verify:pack",
     "prepare:generated": "bun ./scripts/build/generated/tsconfig.mjs",
     "typecheck": "bun run prepare:generated && tsc --noEmit",
     "verify:cli": "bun ./scripts/verify/cli.mjs",
     "verify:files": "bun ./scripts/verify/files.mjs",
+    "verify:keys": "bun ./scripts/verify/keys.mjs",
     "verify:pack": "bun ./scripts/verify/pack.mjs",
     "verify:sealed": "bun ./scripts/verify/sealed.mjs",
     "verify:vectors": "bun ./scripts/verify/vectors.mjs"
   },
   "dependencies": {
     "@package/logger-adapter": "npm:@trebired/logger-adapter@^0.8.5",
-    "@trebired/env": "^0.2.5",
+    "@trebired/env": "^0.2.6",
     "@trebired/result": "^1.4.1",
     "@trebired/utils": "^0.9.7"
   },

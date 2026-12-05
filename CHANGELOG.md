@@ -4,6 +4,10 @@ All notable changes to `@trebired/crypto` will be documented here.
 
 This project follows semantic versioning once published.
 
+## 0.2.1
+
+- Fixed writing the key ring to the env file. `ensureKeyRing`, `rotateKey`, `retireKey` and `importKeyRing` failed with `EnvKeyClaimedError`, because they wrote `CRYPTO_KEYS` through the general env writer, which refuses claimed keys. They now write through the claim (`@trebired/env` 0.2.6), and `verify:keys` checks the env file in a real project.
+
 ## 0.2.0
 
 - Added `createSigner(purpose)`: `sign(payload)` returns an HMAC-SHA256 signature made with the active key, and `verify(payload, signature)` accepts a signature from any key in the ring, so rotation does not break signatures already handed out.

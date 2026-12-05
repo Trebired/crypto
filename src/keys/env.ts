@@ -1,4 +1,4 @@
-import { claimConfiguredEnvKeys, writeConfiguredEnvFileValue } from "@trebired/env";
+import { claimConfiguredEnvKeys } from "@trebired/env";
 import { toTrimmedString } from "@trebired/utils";
 import { CryptoError } from "#8de5p229lbdk";
 import { cryptoLog } from "#iex3ezilyz4u";
@@ -32,7 +32,7 @@ function hasKeyRing(): boolean {
 function saveKeyRing(ring: KeyRing): KeyRing {
   const spec = formatKeyRing(ring);
   if (explicitSpec !== null) explicitSpec = spec;
-  else writeConfiguredEnvFileValue(KEYS_ENV, spec, { quote: false });
+  else claimConfiguredEnvKeys(PACKAGE_NAME, [KEYS_ENV]).write(KEYS_ENV, spec);
   cachedRing = ring;
   return ring;
 }

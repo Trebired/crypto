@@ -8,6 +8,7 @@ bunx @trebired/code-discipline check
 bun run typecheck
 bun run build
 bun run verify:sealed
+bun run verify:keys
 bun run verify:files
 bun run verify:cli
 bun run verify:vectors

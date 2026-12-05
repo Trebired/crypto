@@ -1,6 +1,7 @@
 {
   "#0lfe8qdxcgiq": "./src/basics.ts",
   "#45fbo3gz62b5": "./src/signed/signer.ts",
+  "#7jd0krevhy9s": "./scripts/verify/keys.mjs",
   "#8de5p229lbdk": "./src/errors.ts",
   "#at6fpovn3286": "./scripts/verify/cli.mjs",
   "#dj5xocvfvfxx": "./src/sealed/sealer.ts",

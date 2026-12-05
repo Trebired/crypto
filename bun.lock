@@ -6,7 +6,7 @@
       "name": "@trebired/crypto",
       "dependencies": {
         "@package/logger-adapter": "npm:@trebired/logger-adapter@^0.8.5",
-        "@trebired/env": "^0.2.5",
+        "@trebired/env": "^0.2.6",
         "@trebired/result": "^1.4.1",
         "@trebired/utils": "^0.9.7",
       },
@@ -30,7 +30,7 @@
 
     "@trebired/configs": ["@trebired/configs@0.14.0", "", { "peerDependencies": { "@trebired/frontend": "^33.0.0", "@trebired/startup": "^0.9.0" }, "optionalPeers": ["@trebired/frontend", "@trebired/startup"] }, "sha512-EIppLAcNI/pl6s1GLakRxH2vVtPjktfZJ/2pTDNSs3Epy48ihadBlP/wTtRtxlwXertk/MJVNz9zESDpy8MPMg=="],
 
-    "@trebired/env": ["@trebired/env@0.2.5", "", { "dependencies": { "@package/logger-adapter": "npm:@trebired/logger-adapter@^0.8.2", "@trebired/utils": "^0.9.7" } }, "sha512-1d0aaODlSg47gWP4Eyv1NWZsC0OzUmKMFdqe8qEH2cAiX19u5uIMWATdU73idPEpddn5jQIjcpKpq4WPLtVVCA=="],
+    "@trebired/env": ["@trebired/env@0.2.6", "", { "dependencies": { "@package/logger-adapter": "npm:@trebired/logger-adapter@^0.8.5", "@trebired/utils": "^0.9.7" } }, "sha512-RRxKzBo8gBa/n6wpwYOUcv5DVjVj8K/qX86YnoG6+aKHCwQIactViY0iCni4/QABi6qIdGnL7AmoTem9h/2s0A=="],
 
     "@trebired/result": ["@trebired/result@1.4.2", "", { "dependencies": { "@package/logger-adapter": "npm:@trebired/logger-adapter@^0.8.2", "@trebired/utils": "^0.9.7" } }, "sha512-EXXlNcqOo1GJwMm3+jpkGw+W4sArbB0010iq43uf47RRoakvjP5AnHzA5e/zQofuOgvva23YNMq2YEW5/MPZLw=="],
 

@@ -7,6 +7,9 @@
       "#45fbo3gz62b5": [
         "../../../src/signed/signer.ts"
       ],
+      "#7jd0krevhy9s": [
+        "../../../scripts/verify/keys.mjs"
+      ],
       "#8de5p229lbdk": [
         "../../../src/errors.ts"
       ],
