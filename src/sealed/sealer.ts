@@ -64,7 +64,14 @@ function openWith(purpose: string, token: string, context: string): string {
 
 function createCipherAdapter(sealer: Pick<Sealer, "open"|"seal">, context: string): SecretCipher {
   return {
-    decrypt: (value) => (isSealed(value) ? sealer.open(value as string, context) : ""),
+    decrypt: (value) => {
+      if (!isSealed(value)) return "";
+      try {
+        return sealer.open(value as string, context);
+      } catch {
+        return "";
+      }
+    },
     encrypt: (value) => {
       const text = value == null ? "" : String(value);
       return text ? sealer.seal(text, context) : "";

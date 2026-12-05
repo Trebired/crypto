@@ -78,6 +78,11 @@ function verifyCipherAdapter() {
   const encrypted = cipher.encrypt("totp-secret");
   check(cipher.decrypt(encrypted) === "totp-secret", "the cipher adapter round trips");
   check(cipher.encrypt("") === "" && cipher.decrypt("plain") === "", "the cipher adapter passes empty values");
+  useKeyRing(generateKeyEntry());
+  check(
+    createSealer("auth-protected-state").asCipher("auth").decrypt(encrypted) === "",
+    "the cipher adapter returns an empty string when a value does not open"
+  );
 }
 
 function verifySigner() {

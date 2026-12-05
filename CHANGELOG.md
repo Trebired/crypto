@@ -4,6 +4,10 @@ All notable changes to `@trebired/crypto` will be documented here.
 
 This project follows semantic versioning once published.
 
+## 0.2.2
+
+- Changed `asCipher(context).decrypt` to return an empty string for a value that does not open (damaged, another context, or a key not in the ring), matching the string-cipher contract of `@trebired/auth`. `open` still throws.
+
 ## 0.2.1
 
 - Fixed writing the key ring to the env file. `ensureKeyRing`, `rotateKey`, `retireKey` and `importKeyRing` failed with `EnvKeyClaimedError`, because they wrote `CRYPTO_KEYS` through the general env writer, which refuses claimed keys. They now write through the claim (`@trebired/env` 0.2.6), and `verify:keys` checks the env file in a real project.

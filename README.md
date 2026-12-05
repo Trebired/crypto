@@ -111,7 +111,7 @@ Files are streamed chunk by chunk. Memory use does not grow with file size: a 2 
 
 ### Sealed Values
 
-`createSealer(purpose)` returns `{ seal, open, isCurrent, reseal, asCipher, purpose }`. `asCipher(context)` returns `{ encrypt, decrypt }` for packages that take a string cipher. `isSealed(value)` tells a sealed value from any other string.
+`createSealer(purpose)` returns `{ seal, open, isCurrent, reseal, asCipher, purpose }`. `asCipher(context)` returns `{ encrypt, decrypt }` for packages that take a string cipher; its `decrypt` returns an empty string for a value that does not open, where `open` throws. `isSealed(value)` tells a sealed value from any other string.
 
 ### Signatures
 
